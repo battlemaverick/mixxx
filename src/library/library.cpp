@@ -8,6 +8,7 @@
 #include "controllers/keyboard/keyboardeventfilter.h"
 #include "library/analysis/analysisfeature.h"
 #include "library/autodj/autodjfeature.h"
+#include "library/discover/discoverfeature.h"
 #include "library/banshee/bansheefeature.h"
 #include "library/browse/browsefeature.h"
 #include "library/dateformatbroadcaster.h"
@@ -90,6 +91,7 @@ Library::Library(
             this,
             m_pConfig);
     addFeature(m_pMixxxLibraryFeature);
+    addFeature(new DiscoverFeature(this, m_pConfig, pPlayerManager));
 #ifdef __ENGINEPRIME__
     connect(m_pMixxxLibraryFeature,
             &MixxxLibraryFeature::exportLibrary,

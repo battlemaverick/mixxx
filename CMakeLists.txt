@@ -1472,6 +1472,9 @@ add_library(
   src/library/analysis/dlganalysis.cpp
   src/library/analysis/dlganalysis.ui
   src/library/autodj/autodjfeature.cpp
+  src/library/discover/discoverfeature.cpp
+  src/library/discover/search.cpp
+  src/library/discover/transfer.cpp
   src/library/autodj/autodjprocessor.cpp
   src/library/autodj/dlgautodj.cpp
   src/library/autodj/dlgautodj.ui
@@ -3132,6 +3135,7 @@ if(BUILD_TESTING)
     src/test/learningutilstest.cpp
     src/test/libraryscannertest.cpp
     src/test/librarytest.cpp
+    src/test/discovertest.cpp
     src/test/looping_control_test.cpp
     src/test/main.cpp
     src/test/mathutiltest.cpp
