@@ -3,6 +3,7 @@
 #include <QDirIterator>
 
 #include "control/controlobject.h"
+#include "library/discover/discoverdrag.h"
 #include "library/parser.h"
 #include "mixer/playermanager.h"
 #include "preferences/dialog/dlgprefdeck.h"
@@ -280,6 +281,15 @@ void DragAndDropHelper::handleTrackDragEnterEvent(
         QDragEnterEvent* pEvent,
         const QString& group,
         UserSettingsPointer pConfig) {
+    if (discover::deckDrag(pEvent)) {
+        if (PlayerManager::isDeckGroup(group) && allowLoadToPlayer(group, pConfig) &&
+                ControlObject::get(ConfigKey(group, "play")) <= 0.0) {
+            pEvent->acceptProposedAction();
+        } else {
+            pEvent->ignore();
+        }
+        return;
+    }
     if (allowLoadToPlayer(group, pConfig) &&
             dragEnterAccept(*pEvent->mimeData(), group, true, false)) {
         pEvent->acceptProposedAction();
@@ -295,6 +305,16 @@ void DragAndDropHelper::handleTrackDropEvent(
         TrackDropTarget& target,
         const QString& group,
         UserSettingsPointer pConfig) {
+    if (const auto* drag = discover::deckDrag(pEvent)) {
+        if (PlayerManager::isDeckGroup(group) && allowLoadToPlayer(group, pConfig) &&
+                ControlObject::get(ConfigKey(group, "play")) <= 0.0) {
+            pEvent->acceptProposedAction();
+            drag->drop(group);
+        } else {
+            pEvent->ignore();
+        }
+        return;
+    }
     if (allowLoadToPlayer(group, pConfig)) {
         if (allowDeckCloneAttempt(*pEvent, group)) {
             pEvent->accept();
